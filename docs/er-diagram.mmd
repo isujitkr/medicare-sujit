@@ -1,0 +1,74 @@
+erDiagram
+  users ||--o| doctors : "has profile"
+  users ||--o| patients : "has profile"
+  patients ||--o{ appointments : books
+  doctors ||--o{ appointments : attends
+  appointments ||--o| prescriptions : has
+  prescriptions ||--|{ prescription_items : contains
+  medicines ||--o{ prescription_items : "listed in"
+  patients ||--o{ orders : places
+  prescriptions |o--o{ orders : "ordered from"
+  orders ||--|{ order_items : contains
+  medicines ||--o{ order_items : "sold as"
+  patients ||--o{ lab_bookings : books
+  lab_tests ||--o{ lab_bookings : "booked as"
+  doctors |o--o{ lab_bookings : orders
+  doctors ||--o{ reviews : receives
+  patients ||--o{ reviews : writes
+
+  users { int id PK
+    string email UK
+    string password_hash
+    enum role
+    bool is_active }
+  doctors { int id PK
+    int user_id FK
+    string specialization
+    decimal consultation_fee
+    json timings
+    bool is_available }
+  patients { int id PK
+    int user_id FK
+    int age
+    string blood_group }
+  appointments { int id PK
+    int patient_id FK
+    int doctor_id FK
+    date appointment_date
+    time slot_time
+    enum status
+    decimal fee }
+  prescriptions { int id PK
+    int appointment_id FK
+    text notes }
+  prescription_items { int id PK
+    int medicine_id FK
+    string dose
+    string frequency
+    int duration }
+  medicines { int id PK
+    string name
+    decimal price
+    int stock
+    date expiry_date }
+  orders { int id PK
+    int patient_id FK
+    decimal total_amount
+    enum status }
+  order_items { int id PK
+    int order_id FK
+    int medicine_id FK
+    int qty }
+  lab_tests { int id PK
+    string name
+    decimal price }
+  lab_bookings { int id PK
+    int patient_id FK
+    int lab_test_id FK
+    enum status }
+  reviews { int id PK
+    int doctor_id FK
+    int rating }
+  symptoms { int id PK
+    string name
+    string specialization }
